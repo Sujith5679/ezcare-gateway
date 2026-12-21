@@ -1,5 +1,10 @@
 # EzCare gateway
 
+Phase C adds optional strict JSON schema transport and suppresses GPT-OSS reasoning while retaining contract 0.1. Core owns explicit live execution authorization and clinical boundaries: [setup, bounds and actual results](../ezcare%20core/docs/PHASE_C.md). Existing offline defaults remain available.
+
+Phase B cleanup separates validation/policy, provider execution and Groq payload parsing while preserving contract 0.1 and all public imports. **89 offline checks passed**, plus Core consumer checks. [Folder ownership and limits](docs/ARCHITECTURE.md) - [Canonical roadmap](../ezcare%20core/docs/ROADMAP.md). Actual Groq integration is Phase C and has not started; no live call or release is authorized by this cleanup.
+
+
 EzCare Gateway is an in-process, asynchronous Python package for structured LLM responses. V0.1 uses one selected Groq model and validates the returned JSON locally. Callers supply any domain policies as guardrail hooks and own authorization and actions.
 
 See the [V0.1 contract](docs/CONTRACT.md), [implementation guide](docs/IMPLEMENTATION.md), [plan](PLAN.md) and [status](STATUS.md).

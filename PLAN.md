@@ -1,5 +1,18 @@
 # Gateway V0.1 plan
 
+## Phase D integration - 2026-12-18
+
+Core reuses contract 0.1 for closed-source-pointer educational claims, a separate support check, literal intake and fictional drafts. Its new authorization/counters/source-sharing hooks stay in Core; existing provider validation, reasoning suppression, cancellation and no-retry behavior remain. Gateway code/pins and the accepted uncommitted Phase B/C work are preserved. No new provider/model, package release, training, commit or push. [Actual setup/results and boundaries](../ezcare%20core/docs/PHASE_D.md). Earlier entries are historical.
+
+## Phase C - owner-authorized live integration, 2026-12-18
+
+Retain public contract 0.1 and the existing Phase B refactor. Add opt-in strict JSON schema transport, exact response-model checks, GPT-OSS reasoning suppression and bounded model catalogue metadata access. Core owns synthetic execution permits, source rights, budgets, consent and all clinical/action decisions. No SDK retry, paid fallback, package/version/pin change or model switch. Verify mocked wire compatibility and existing suite; actual synthetic execution is bounded by Core docs/phase-c-live-001.json.
+
+## Phase B - owner-authorized cleanup, 2026-12-18
+
+Preserve contract 0.1 and provider protocol; split output/policy validation and Groq payload parsing from execution. Keep bounded retries, safe telemetry and disabled live execution. Verify the existing offline gateway suite and Core consumer checks. No dependency/version/pin change, new provider, live call, commit or push.
+
+
 The [gateway 0.1 contract](docs/CONTRACT.md) includes the approved gateway-managed retry policy. See [STATUS.md](STATUS.md) for verification and remaining gates.
 
 | Order | Work | Acceptance criteria |
@@ -11,3 +24,7 @@ The [gateway 0.1 contract](docs/CONTRACT.md) includes the approved gateway-manag
 | 5 | **Initial repository preparation complete.** | Apache-2.0 license and metadata, credential-free CI, offline package checks, and Git-eligible file review are ready for initial commit approval. |
 
 The official package release remains blocked on Python 3.11 and 3.13 CI results, Core consumer tests against the exact wheel, and release approval. See the [release checklist](docs/RELEASE.md).
+
+## Phase B outcome
+
+Contract 0.1/provider protocol and Core dependency pin remain unchanged. Separated request/output/policy validation and Groq payload parsing from bounded execution/SDK lifecycle. Removed confirmed unused imports/constant. 89 existing offline checks passed (83 execution/provider plus six mocked smoke checks), and Core consumer checks passed. Ruff/compilation/whitespace passed. No live Groq call or package release; existing wheel/hosted-CI/release gates remain open. [Final structure](docs/ARCHITECTURE.md) - [Core verification](../ezcare%20core/docs/PHASE_B.md). Stop after Phase B; Phase C, new provider/model, dependency change, commit and push are not started.
