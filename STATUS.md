@@ -1,5 +1,41 @@
 # Gateway status
 
+## Chat and privacy candidate 0.2.0rc2
+
+The local candidate adds deterministic identifier detection and an outbound authorization callback for every cloud attempt and its result. Private routes stay on loopback. Gateway passed 122 tests and Ruff. Two matching wheel builds and the source distribution were checked against the 16 source modules, Apache-2.0 license and package version. EzCare Simple starts with this wheel in a separate virtual environment. Hosted release review remains pending. [Chat contract](docs/CHAT_CONTRACT.md)
+
+## Chat candidate 0.2.0rc1
+
+The local wheel adds chat routing, capability checks, healthcare guardrails, bounded native proposals, rate and concurrency limits, circuits, availability checks and safe streaming. The original structured paths passed their existing regressions. The package suite passed 107 tests, including cancellation, private routing, invalid tool and schema outputs, deadlines and HTTP rate limiting. The independent candidate wheel is bundled in EzCare Simple for owner review. [Chat contract](docs/CHAT_CONTRACT.md)
+
+## Pre-training local model check
+
+Ollama 0.40.26 and MedGemma 2 e4b completed six Windows CPU requests through the
+existing Gateway contract. Five matched the expected fictional evidence outcome.
+The missing-evidence case failed abstention. GPT-OSS 20B completed the same
+six cases and returned one extra citation. The provider default remains
+unchanged. Seven focused Ollama adapter tests passed.
+
+[Measurement and application evidence](../ezcare%20core/docs/PRETRAINING_ENGINEERING.md)
+
+## Local Ollama adapter
+
+Gateway contract 0.1 now accepts a loopback Ollama provider. The adapter bounds
+and buffers native NDJSON, validates complete structured output, rejects
+remote/cloud models and tool calls, and exposes only response and usage
+metadata. The existing Groq adapter and public contract are compatible. The
+offline gateway suite passed 98 checks. MedGemma 2 runtime fit and output
+quality await a separately reviewed local model install and evaluation.
+
+## Phase F — unchanged contract evaluated
+
+All 91 checks pass on unchanged code at
+`2b909dd4770042a90118054a1908a1ede1f1d14b`. Core's new bounded permit exercised
+actual free-only 20B/120B availability/routing and source-guarded explanation.
+Default model unchanged; no new adapter, release, dependency pin, training,
+commit or push. Core records failed/unavailable paths explicitly in
+[Phase F](../ezcare%20core/docs/PHASE_F.md). Documentation changes only here.
+
 ## Phase D integration - 2026-12-18
 
 Core reuses contract 0.1 for closed-source-pointer educational claims, a separate support check, literal intake and fictional drafts. Its new authorization/counters/source-sharing hooks stay in Core; existing provider validation, reasoning suppression, cancellation and no-retry behavior remain. Gateway code/pins and the accepted uncommitted Phase B/C work are preserved. No new provider/model, package release, training, commit or push. [Actual setup/results and boundaries](../ezcare%20core/docs/PHASE_D.md). Earlier entries are historical.

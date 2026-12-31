@@ -1,5 +1,7 @@
 # EzCare gateway
 
+The in-process `0.2.0rc2` package adds local identifier recognizers and rechecks the application’s outbound authorization before each Groq attempt and before accepting its response. Existing structured API consumers can continue to use contract 0.1. [Chat contract](docs/CHAT_CONTRACT.md)
+
 Phase C adds optional strict JSON schema transport and suppresses GPT-OSS reasoning while retaining contract 0.1. Core owns explicit live execution authorization and clinical boundaries: [setup, bounds and actual results](../ezcare%20core/docs/PHASE_C.md). Existing offline defaults remain available.
 
 Phase B cleanup separates validation/policy, provider execution and Groq payload parsing while preserving contract 0.1 and all public imports. **89 offline checks passed**, plus Core consumer checks. [Folder ownership and limits](docs/ARCHITECTURE.md) - [Canonical roadmap](../ezcare%20core/docs/ROADMAP.md). Actual Groq integration is Phase C and has not started; no live call or release is authorized by this cleanup.
@@ -70,4 +72,4 @@ From `ezcare gateway`, set `GROQ_API_KEY`, `EZCARE_MODEL_ID`, and `EZCARE_ALLOWE
 
 The default command checks local configuration without contacting Groq. After live-test approval, add `--live` to send one synthetic JSON request with retries disabled. The script reports a sanitized gateway error or prints `ok {'answer': 'hello'}`.
 
-The repository is prepared for source hosting. The official package release is gated by the [release checklist](docs/RELEASE.md).
+The official package release is gated by the [release checklist](docs/RELEASE.md).

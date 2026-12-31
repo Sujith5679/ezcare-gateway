@@ -2,6 +2,12 @@
 
 Core calls the V0.1 gateway in-process and receives one complete result. Groq is the initial network provider. The contract version is independent of the package version. Reject unsupported versions before calling an adapter. Breaking contract changes require a new contract version and coordinated consumer tests.
 
+The Ollama adapter accepts a loopback origin and an explicitly chosen local
+model. It buffers the native NDJSON stream, enforces a wire-size bound and
+hands the complete JSON candidate to the same Gateway output validator. Core
+chooses context length, deadline and limits. The public contract returns one
+validated result.
+
 ## Request and result
 
 | Request field | Shape and constraints |

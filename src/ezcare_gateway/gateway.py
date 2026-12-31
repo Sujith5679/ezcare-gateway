@@ -124,28 +124,32 @@ class Gateway:
         return result
 
     async def _invoke(self, call: ProviderCall, deadline: float) -> ProviderResult:
-        loop = asyncio.get_running_loop()
-        for attempt in range(self._settings.max_retries + 1):
-            remaining = deadline - loop.time()
-            if remaining <= 0:
-                raise TimeoutError
-            try:
-                return await call(remaining)
-            except ProviderFailure as fault:
-                if (
-                    attempt == self._settings.max_retries
-                    or not fault.transient
-                    or fault.code not in _RETRYABLE_CODES
-                    or fault.output_delivered
-                ):
-                    raise
-                window = 0.25 * (2**attempt)
-                delay = max(random.uniform(window / 2, window), fault.retry_after or 0)
-                if delay >= deadline - loop.time():
-                    raise
-                await asyncio.sleep(delay)
-            except TimeoutError:
+        return await invoke_with_retry(call, deadline, self._settings.max_retries)
+
+
+async def invoke_with_retry(call: ProviderCall, deadline: float, max_retries: int) -> ProviderResult:
+    loop = asyncio.get_running_loop()
+    for attempt in range(max_retries + 1):
+        remaining = deadline - loop.time()
+        if remaining <= 0:
+            raise TimeoutError
+        try:
+            return await call(remaining)
+        except ProviderFailure as fault:
+            if (
+                attempt == max_retries
+                or not fault.transient
+                or fault.code not in _RETRYABLE_CODES
+                or fault.output_delivered
+            ):
                 raise
-            except Exception:
-                raise ProviderFailure(ErrorCode.PROVIDER_ERROR) from None
-        raise AssertionError("Provider attempt loop exhausted unexpectedly")
+            window = 0.25 * (2**attempt)
+            delay = max(random.uniform(window / 2, window), fault.retry_after or 0)
+            if delay >= deadline - loop.time():
+                raise
+            await asyncio.sleep(delay)
+        except TimeoutError:
+            raise
+        except Exception:
+            raise ProviderFailure(ErrorCode.PROVIDER_ERROR) from None
+    raise AssertionError("Provider attempt loop exhausted unexpectedly")

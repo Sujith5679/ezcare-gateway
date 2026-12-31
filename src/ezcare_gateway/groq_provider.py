@@ -21,6 +21,7 @@ from groq import (
 )
 from pydantic import SecretStr
 
+from .chat_wire import bounded_json, groq_reply, wire_messages, wire_tools
 from .config import GatewaySettings
 from .errors import ErrorCode
 from .groq_payload import _assemble_messages, _parse_completion, structured_format
@@ -39,7 +40,7 @@ class GroqProvider:
     name = "groq"
 
     def __init__(
-        self, api_key: SecretStr | str | None, *, structured_outputs: bool = False
+        self, api_key: SecretStr | str | None, *, structured_outputs: bool = False, transport=None
     ) -> None:
         key = api_key.get_secret_value() if isinstance(api_key, SecretStr) else api_key
         self.structured_outputs = structured_outputs
@@ -57,7 +58,10 @@ class GroqProvider:
                 api_key=key,
                 base_url="https://api.groq.com",
                 max_retries=0,
-                http_client=DefaultAsyncHttpxClient(follow_redirects=False, trust_env=False),
+                http_client=DefaultAsyncHttpxClient(
+                    follow_redirects=False, trust_env=False,
+                    **({"transport": transport} if transport is not None else {}),
+                ),
             )
 
     @classmethod
@@ -79,6 +83,52 @@ class GroqProvider:
         try:
             result = await self._client.models.list()
             return {item.id for item in result.data}
+        finally:
+            _SDK_REQUEST.reset(scope)
+
+    async def chat_model_ids(self) -> set[str]:
+        try:
+            return await self.available_model_ids()
+        except APIStatusError as error:
+            raise _status_failure(error) from None
+        except APIError:
+            raise ProviderFailure(ErrorCode.PROVIDER_UNAVAILABLE) from None
+
+    async def complete_chat(self, request, model, output_tokens, timeout) -> ProviderResult:
+        if self._client is None:
+            raise ProviderFailure(ErrorCode.CONFIGURATION_ERROR)
+        payload = {
+            "model": model.model_id,
+            "messages": wire_messages(request),
+            "max_completion_tokens": output_tokens,
+            "stream": False,
+        }
+        if model.model_id.startswith("openai/gpt-oss-"):
+            payload["reasoning_effort"] = "low"
+        if request.tools:
+            payload.update(tools=wire_tools(request), tool_choice="auto", parallel_tool_calls=False)
+        if request.response_schema is not None:
+            payload["response_format"] = {"type": "json_object"}
+        scope = _SDK_REQUEST.set(True)
+        try:
+            async with self._client.chat.completions.with_streaming_response.create(
+                **payload, timeout=timeout
+            ) as response:
+                return groq_reply(await bounded_json(response.http_response), model.model_id)
+        except (APITimeoutError, httpx.TimeoutException):
+            raise ProviderFailure(ErrorCode.PROVIDER_TIMEOUT, transient=True) from None
+        except APIStatusError as error:
+            raise _status_failure(error) from None
+        except APIConnectionError as error:
+            raise ProviderFailure(
+                ErrorCode.PROVIDER_UNAVAILABLE, transient=_is_transient_connection(error)
+            ) from None
+        except httpx.TransportError:
+            raise ProviderFailure(ErrorCode.PROVIDER_UNAVAILABLE, transient=True) from None
+        except (ValueError, TypeError, AttributeError, KeyError, RecursionError):
+            raise ProviderFailure(ErrorCode.INVALID_OUTPUT) from None
+        except APIError:
+            raise ProviderFailure(ErrorCode.PROVIDER_ERROR) from None
         finally:
             _SDK_REQUEST.reset(scope)
 

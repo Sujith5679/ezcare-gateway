@@ -23,3 +23,9 @@ htmlcov/
 *.log
 /local-data/
 /traces/
+*.sqlite*
+*.dump
+*.sql.gz
+*.safetensors
+*.gguf
+/private-screenshots/

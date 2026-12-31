@@ -1,5 +1,24 @@
 # Gateway V0.1 plan
 
+## Chat and standalone EzCare integration
+
+Extend the existing Groq and Ollama adapters for chat, structured completions, native tool proposals and private vision input. Run both the contract 0.1 regressions and the new chat policy cases. Build and verify a local candidate wheel for the standalone launcher. The official distribution and hosted CI remain separate release steps. [Chat contract](docs/CHAT_CONTRACT.md)
+
+## Configurable local inference
+
+Add the local Ollama chat adapter under the existing provider protocol.
+Keep contract 0.1, local structured validation, redacted usage, bounded
+response size and cancellation. Verify wire compatibility without requiring a
+model download. Core owns provider selection, evidence and consent.
+
+## Phase F — consumer evaluation
+
+Contract 0.1 and Gateway revision `2b909dd4770042a90118054a1908a1ede1f1d14b`
+are retained. All 91 baseline checks passed. Core executed separately approved
+free-only 20B/120B routing probes and source-grounded explanation; 20B remains
+default. No adapter, dependency/pin, retry/fallback, model authority, training,
+commit or push. [Actual results and limits](../ezcare%20core/docs/PHASE_F.md).
+
 ## Phase D integration - 2026-12-18
 
 Core reuses contract 0.1 for closed-source-pointer educational claims, a separate support check, literal intake and fictional drafts. Its new authorization/counters/source-sharing hooks stay in Core; existing provider validation, reasoning suppression, cancellation and no-retry behavior remain. Gateway code/pins and the accepted uncommitted Phase B/C work are preserved. No new provider/model, package release, training, commit or push. [Actual setup/results and boundaries](../ezcare%20core/docs/PHASE_D.md). Earlier entries are historical.
